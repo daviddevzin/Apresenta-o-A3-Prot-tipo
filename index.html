@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CrediAmigo – Proposta de Melhorias</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #940909;
+    --verde-claro: #ac3b06;
+    --verde-escuro: #910c0c;
+    --amarelo: #e9e4db;
+    --amarelo-claro: #efefee;
+    --cinza-bg: #f4f6f3;
+    --cinza-card: #ffffff;
+    --cinza-texto: #1a1f1a;
+    --cinza-sub: #5a6b5a;
+    --vermelho: #d93025;
+    --azul-info: #1a6bab;
+    --sombra: 0 4px 24px rgba(0,131,62,0.10);
+    --sombra-hover: 0 8px 40px rgba(0,131,62,0.18);
+    --radius: 18px;
+    --radius-sm: 10px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cinza-bg);
+    color: var(--cinza-texto);
+    min-height: 100vh;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--verde-escuro) 0%, var(--verde) 55%, var(--verde-claro) 100%);
+    padding: 64px 40px 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #fff;
+    font-family: 'Sora', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 100px;
+    margin-bottom: 22px;
+  }
+  .hero h1 {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .hero h1 span { color: var(--amarelo-claro); }
+  .hero p {
+    color: rgba(255,255,255,0.82);
+    font-size: 16px;
+    max-width: 560px;
+    margin: 0 auto;
+    line-height: 1.65;
+  }
+  .hero-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  .hero-logo .logo-icon {
+    width: 48px; height: 48px;
+    background: var(--amarelo);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Sora', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    color: var(--verde-escuro);
+  }
+  .hero-logo .logo-text {
+    font-family: 'Sora', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .hero-logo .logo-text span { color: var(--amarelo-claro); }
+
+  /* ── TABS ── */
+  .tabs-wrap {
+    background: #fff;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .tabs {
+    display: flex;
+    max-width: 900px;
+    margin: 0 auto;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 1;
+    min-width: 130px;
+    padding: 16px 12px;
+    text-align: center;
+    font-family: 'Sora', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--cinza-sub);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all .25s;
+    white-space: nowrap;
+    user-select: none;
+  }
+  .tab:hover { color: var(--verde); }
+  .tab.active { color: var(--verde); border-bottom-color: var(--verde); }
+  .tab .tab-icon { font-size: 18px; display: block; margin-bottom: 3px; }
+
+  /* ── CONTAINER ── */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  /* ── SECTION ── */
+  .section { display: none; animation: fadeUp .4s ease; }
+  .section.active { display: block; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-title {
+    font-family: 'Sora', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--cinza-texto);
+    margin-bottom: 8px;
+  }
+  .section-sub {
+    color: var(--cinza-sub);
+    font-size: 14px;
+    margin-bottom: 32px;
+    line-height: 1.6;
+  }
+
+  /* ── PROBLEM CARD ── */
+  .problem-banner {
+    background: linear-gradient(135deg, #fff8f7, #fff2f0);
+    border: 1.5px solid #f3c5c0;
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    margin-bottom: 28px;
+  }
+  .problem-banner .icon { font-size: 36px; flex-shrink: 0; }
+  .problem-banner h3 {
+    font-family: 'Sora', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #b91c1c;
+    margin-bottom: 6px;
+  }
+  .problem-banner p { font-size: 14px; color: #7f1d1d; line-height: 1.6; }
+
+  /* ── GRID CARDS ── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 28px; }
+  @media(max-width: 620px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  .card {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 26px;
+    box-shadow: var(--sombra);
+    transition: box-shadow .25s, transform .25s;
+    border: 1.5px solid #e8f0e8;
+  }
+  .card:hover { box-shadow: var(--sombra-hover); transform: translateY(-2px); }
+
+  .card-icon {
+    width: 48px; height: 48px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    margin-bottom: 14px;
+  }
+  .card-icon.verde { background: #e6f4ec; }
+  .card-icon.amarelo { background: #fff8e6; }
+  .card-icon.azul { background: #e6f0fa; }
+  .card-icon.roxo { background: #f0e6ff; }
+
+  .card h4 {
+    font-family: 'Sora', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--cinza-texto);
+  }
+  .card p { font-size: 13px; color: var(--cinza-sub); line-height: 1.65; }
+
+  /* ── FEATURE HIGHLIGHT ── */
+  .feature-row {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 30px;
+    box-shadow: var(--sombra);
+    border: 1.5px solid #e8f0e8;
+    margin-bottom: 20px;
+    transition: box-shadow .25s;
+  }
+  .feature-row:hover { box-shadow: var(--sombra-hover); }
+  @media(max-width: 600px) { .feature-row { flex-direction: column; text-align: center; } }
+  .feature-visual {
+    flex-shrink: 0;
+    width: 72px; height: 72px;
+    background: linear-gradient(135deg, var(--verde), var(--verde-claro));
+    border-radius: 20px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px;
+    box-shadow: 0 8px 20px rgba(0,131,62,0.25);
+  }
+  .feature-row h4 {
+    font-family: 'Sora', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--cinza-texto);
+  }
+  .feature-row p { font-size: 13px; color: var(--cinza-sub); line-height: 1.65; }
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: 'Sora', sans-serif;
+    padding: 3px 10px;
+    border-radius: 100px;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+  }
+  .tag.verde { background: #e6f4ec; color: var(--verde-escuro); }
+  .tag.amarelo { background: #fff8e6; color: #92600a; }
+  .tag.azul { background: #e6f0fa; color: #1a4e8a; }
+
+  /* ── MOCKUP: CHAT ── */
+  .mockup-phone {
+    background: #1c1c1e;
+    border-radius: 32px;
+    padding: 16px;
+    width: 280px;
+    margin: 0 auto 8px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+  .mockup-screen {
+    background: #f2f2f7;
+    border-radius: 22px;
+    overflow: hidden;
+    min-height: 420px;
+  }
+  .mock-header {
+    background: var(--verde);
+    padding: 14px 16px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .mock-avatar {
+    width: 34px; height: 34px;
+    background: var(--amarelo);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+  .mock-header-text .name { font-family: 'Sora', sans-serif; font-size: 13px; font-weight: 700; color: #fff; }
+  .mock-header-text .status { font-size: 10px; color: rgba(255,255,255,0.75); }
+  .mock-status-dot { width: 7px; height: 7px; background: #4ade80; border-radius: 50%; display: inline-block; margin-right: 4px; }
+
+  .mock-body { padding: 14px 12px; display: flex; flex-direction: column; gap: 10px; }
+
+  .bubble {
+    max-width: 85%;
+    padding: 10px 13px;
+    border-radius: 16px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .bubble.bot { background: #fff; color: #1c1c1e; border-bottom-left-radius: 4px; align-self: flex-start; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+  .bubble.user { background: var(--verde); color: #fff; border-bottom-right-radius: 4px; align-self: flex-end; }
+
+  .mock-input {
+    background: #fff;
+    margin: 8px 12px 12px;
+    border-radius: 22px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.1);
+  }
+  .mock-input span { font-size: 11px; color: #aaa; flex: 1; }
+  .mock-send {
+    width: 28px; height: 28px;
+    background: var(--verde);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    color: #fff;
+  }
+
+  /* ── MOCKUP: TUTORIAL ── */
+  .tutorial-steps { display: flex; flex-direction: column; gap: 16px; }
+  .step-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    background: #fff;
+    border-radius: var(--radius-sm);
+    padding: 18px 20px;
+    box-shadow: var(--sombra);
+    border-left: 4px solid var(--verde);
+    transition: transform .2s;
+  }
+  .step-item:hover { transform: translateX(4px); }
+  .step-num {
+    width: 32px; height: 32px;
+    background: var(--verde);
+    border-radius: 50%;
+    color: #fff;
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .step-item h5 { font-family: 'Sora', sans-serif; font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .step-item p { font-size: 12px; color: var(--cinza-sub); line-height: 1.5; }
+
+  /* ── MOCKUP: SEGURANÇA ── */
+  .security-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media(max-width: 580px) { .security-grid { grid-template-columns: 1fr; } }
+
+  .sec-card {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--sombra);
+    border: 1.5px solid #e8f0e8;
+    text-align: center;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .sec-card:hover { transform: translateY(-3px); box-shadow: var(--sombra-hover); }
+  .sec-card .ico { font-size: 36px; margin-bottom: 10px; }
+  .sec-card h5 { font-family: 'Sora', sans-serif; font-size: 14px; font-weight: 700; margin-bottom: 6px; color: var(--cinza-texto); }
+  .sec-card p { font-size: 12px; color: var(--cinza-sub); line-height: 1.55; }
+
+  .status-bar {
+    background: #fff;
+    border-radius: var(--radius-sm);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: var(--sombra);
+    margin-bottom: 16px;
+    border: 1.5px solid #e8f0e8;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .status-bar .label { font-size: 13px; color: var(--cinza-sub); }
+  .status-bar .label strong { color: var(--cinza-texto); font-family: 'Sora', sans-serif; }
+  .progress-wrap { flex: 1; min-width: 140px; }
+  .progress-bar { height: 8px; background: #e8f0e8; border-radius: 100px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--verde), var(--verde-claro)); border-radius: 100px; transition: width 1s ease; }
+  .pct { font-family: 'Sora', sans-serif; font-size: 13px; font-weight: 700; color: var(--verde); }
+
+  /* ── COMPARATIVO ── */
+  .compare-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #fff;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--sombra);
+    border: 1.5px solid #e8f0e8;
+  }
+  .compare-table th {
+    padding: 16px 20px;
+    font-family: 'Sora', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+  }
+  .compare-table th:first-child { background: #f4f6f3; color: var(--cinza-sub); }
+  .compare-table th.col-antes { background: #fff2f0; color: #b91c1c; }
+  .compare-table th.col-depois { background: #e6f4ec; color: var(--verde-escuro); }
+  .compare-table td {
+    padding: 14px 20px;
+    font-size: 13px;
+    border-top: 1px solid #f0f4f0;
+    color: var(--cinza-texto);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  .compare-table td:first-child { font-weight: 600; color: var(--cinza-sub); background: #fafbfa; font-family: 'Sora', sans-serif; font-size: 12px; }
+  .compare-table td.col-antes { background: #fffaf9; color: #7f1d1d; }
+  .compare-table td.col-depois { background: #f7fbf8; color: var(--verde-escuro); }
+  .x { color: #ef4444; font-weight: 700; }
+  .check { color: var(--verde); font-weight: 700; }
+
+  /* ── CTA FINAL ── */
+  .cta-box {
+    background: linear-gradient(135deg, var(--verde-escuro), var(--verde));
+    border-radius: var(--radius);
+    padding: 40px 36px;
+    text-align: center;
+    color: #fff;
+    box-shadow: 0 12px 40px rgba(0,131,62,0.3);
+  }
+  .cta-box h3 { font-family: 'Sora', sans-serif; font-size: 22px; font-weight: 800; margin-bottom: 10px; }
+  .cta-box p { font-size: 14px; opacity: .85; margin-bottom: 28px; line-height: 1.6; }
+  .btn-group { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 13px 26px;
+    border-radius: 100px;
+    font-family: 'Sora', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    transition: transform .2s, box-shadow .2s;
+    text-decoration: none;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+  .btn-primary { background: var(--amarelo); color: var(--verde-escuro); }
+  .btn-outline { background: rgba(255,255,255,0.15); color: #fff; border: 1.5px solid rgba(255,255,255,0.4); }
+
+  /* ── FLOATING CHIP ── */
+  .chip-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #fff;
+    border: 1.5px solid #e8f0e8;
+    border-radius: 100px;
+    padding: 7px 16px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--cinza-sub);
+    box-shadow: var(--sombra);
+  }
+  .chip .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .chip .dot.verde { background: var(--verde); }
+  .chip .dot.vermelho { background: var(--vermelho); }
+  .chip .dot.amarelo { background: var(--amarelo); }
+
+  /* ── DIVIDER ── */
+  .divider { height: 1px; background: #e8f0e8; margin: 32px 0; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-logo">
+    <div class="logo-icon">C</div>
+    <div class="logo-text">Credi<span>Amigo</span></div>
+  </div>
+  <div class="badge">Proposta de Melhorias · 2026</div>
+  <h1>Tornando o app mais<br><span>seguro, simples e humano</span></h1>
+  <p>Uma análise das principais falhas identificadas no aplicativo e as soluções propostas para melhorar a experiência dos usuários.</p>
+</div>
+
+<!-- TABS -->
+<div class="tabs-wrap">
+  <div class="tabs">
+    <div class="tab active" onclick="showTab('problemas')">
+      <span class="tab-icon">🔍</span>Diagnóstico
+    </div>
+    <div class="tab" onclick="showTab('suporte')">
+      <span class="tab-icon">💬</span>Suporte
+    </div>
+    <div class="tab" onclick="showTab('tutoriais')">
+      <span class="tab-icon">📚</span>Tutoriais
+    </div>
+    <div class="tab" onclick="showTab('seguranca')">
+      <span class="tab-icon">🔒</span>Segurança
+    </div>
+    <div class="tab" onclick="showTab('comparativo')">
+      <span class="tab-icon">📊</span>Comparativo
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ── DIAGNÓSTICO ── -->
+  <div class="section active" id="sec-problemas">
+    <div class="section-title">Problemas Identificados</div>
+    <div class="section-sub">Levantamento das principais falhas que afetam a experiência dos clientes do CrediAmigo.</div>
+
+    <div class="chip-row">
+      <div class="chip"><div class="dot vermelho"></div> 3 problemas críticos</div>
+      <div class="chip"><div class="dot amarelo"></div> Impacto direto nos usuários</div>
+      <div class="chip"><div class="dot verde"></div> Soluções mapeadas</div>
+    </div>
+
+    <div class="problem-banner">
+      <div class="icon">⚠️</div>
+      <div>
+        <h3>Situação Atual do Aplicativo</h3>
+        <p>O app CrediAmigo apresenta deficiências que prejudicam principalmente usuários com menor familiaridade digital — público predominante do programa de microcrédito do Banco do Nordeste.</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-icon vermelho" style="background:#fff0f0">🚫</div>
+        <h4>Falta de Suporte ao Usuário</h4>
+        <p>Não há canal de atendimento integrado ao app. Usuários com dúvidas ficam sem orientação e frequentemente abandonam o aplicativo.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon amarelo">📖</div>
+        <h4>Ausência de Tutoriais</h4>
+        <p>Sem guias de uso ou onboarding, pessoas com baixa familiaridade digital não conseguem utilizar os recursos disponíveis.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon azul">⚡</div>
+        <h4>Instabilidade do Sistema</h4>
+        <p>Quedas frequentes e lentidão no carregamento geram frustração e desconfiança nos usuários, especialmente em momentos críticos.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="background:#fff0f0">🔓</div>
+        <h4>Vulnerabilidades de Segurança</h4>
+        <p>Histórico de ataques e brechas de segurança que expõem dados financeiros sensíveis dos microempreendedores cadastrados.</p>
+      </div>
+    </div>
+
+    <div class="cta-box">
+      <h3>3 melhorias prioritárias propostas</h3>
+      <p>Navegue pelas abas acima para ver em detalhe cada solução proposta para os problemas identificados.</p>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="showTab('suporte')">Ver Suporte ao Usuário →</button>
+        <button class="btn btn-outline" onclick="showTab('comparativo')">Ver Comparativo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SUPORTE ── -->
+  <div class="section" id="sec-suporte">
+    <div class="section-title">Suporte ao Usuário</div>
+    <div class="section-sub">Proposta de implementação de chat integrado com atendimento humano e automatizado para resolver dúvidas em tempo real.</div>
+
+    <div class="feature-row">
+      <div class="feature-visual">💬</div>
+      <div>
+        <div class="tag verde">NOVA FUNCIONALIDADE</div>
+        <h4>Chat de Suporte Integrado</h4>
+        <p>Um assistente disponível dentro do próprio app, acessível com um toque. Responde dúvidas frequentes automaticamente e escala para atendimento humano quando necessário.</p>
+      </div>
+    </div>
+
+    <!-- MOCKUP CHAT -->
+    <div class="mockup-phone">
+      <div class="mockup-screen">
+        <div class="mock-header">
+          <div class="mock-avatar">🤝</div>
+          <div class="mock-header-text">
+            <div class="name">Suporte CrediAmigo</div>
+            <div class="status"><span class="mock-status-dot"></span>Online agora</div>
+          </div>
+        </div>
+        <div class="mock-body">
+          <div class="bubble bot">👋 Olá! Como posso te ajudar hoje?</div>
+          <div class="bubble user">Como solicito um novo crédito?</div>
+          <div class="bubble bot">Ótima pergunta! Para solicitar um crédito:<br><br>1. Vá em <strong>Crédito &gt; Novo Pedido</strong><br>2. Informe o valor desejado<br>3. Envie os documentos solicitados<br><br>Posso te ajudar com mais alguma etapa? 😊</div>
+          <div class="bubble user">Obrigado! Muito mais fácil!</div>
+          <div class="bubble bot">Fico feliz em ajudar! 💚 Qualquer dúvida, é só chamar.</div>
+        </div>
+        <div class="mock-input">
+          <span>Digite sua mensagem...</span>
+          <div class="mock-send">➤</div>
+        </div>
+      </div>
+    </div>
+    <p style="text-align:center; font-size:12px; color: var(--cinza-sub); margin-bottom:28px;">Mockup ilustrativo da interface de chat</p>
+
+    <div class="divider"></div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-icon verde">⚡</div>
+        <h4>Respostas em Segundos</h4>
+        <p>Bot treinado com as dúvidas mais frequentes resolve até 80% dos chamados sem necessidade de atendente humano.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon amarelo">👤</div>
+        <h4>Escalonamento Humano</h4>
+        <p>Quando o bot não resolve, a conversa é transferida automaticamente para um atendente do Banco do Nordeste.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TUTORIAIS ── -->
+  <div class="section" id="sec-tutoriais">
+    <div class="section-title">Tutoriais de Usabilidade</div>
+    <div class="section-sub">Guias passo a passo para usuários com menor familiaridade digital, garantindo que todos possam usar o app com autonomia.</div>
+
+    <div class="feature-row">
+      <div class="feature-visual">📚</div>
+      <div>
+        <div class="tag amarelo">INCLUSÃO DIGITAL</div>
+        <h4>Onboarding Guiado</h4>
+        <p>Ao instalar o app pela primeira vez, o usuário passa por um tour interativo das principais funções. Simples, visual e com linguagem acessível.</p>
+      </div>
+    </div>
+
+    <div class="section-sub" style="margin-bottom:16px;">Exemplo: Tutorial "Como pedir seu primeiro crédito"</div>
+
+    <div class="tutorial-steps">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div>
+          <h5>Acesse o menu principal</h5>
+          <p>Toque no ícone de casa na parte de baixo da tela. Você verá todas as opções disponíveis para você.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div>
+          <h5>Selecione "Solicitar Crédito"</h5>
+          <p>Procure o botão verde com o cifrão (R$). Ele fica bem no centro da tela principal do app.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div>
+          <h5>Informe o valor que precisa</h5>
+          <p>Use o controle deslizante para escolher o valor. O app mostra automaticamente as parcelas.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">4</div>
+        <div>
+          <h5>Envie seus documentos</h5>
+          <p>Tire uma foto do RG e comprovante de renda usando a câmera do celular. O app te guia em cada foto.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">5</div>
+        <div>
+          <h5>Aguarde a aprovação</h5>
+          <p>Você receberá uma notificação em até 24h com a resposta. O status também fica visível no app.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="grid-2" style="margin-top:0">
+      <div class="card">
+        <div class="card-icon roxo">🎥</div>
+        <h4>Vídeos Explicativos</h4>
+        <p>Pequenos vídeos de 1 a 2 minutos em linguagem simples para as funções mais importantes do app.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon verde">🔤</div>
+        <h4>Fonte e Contraste Acessíveis</h4>
+        <p>Opção de aumentar o tamanho do texto e ativar alto contraste para usuários com dificuldade visual.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SEGURANÇA ── -->
+  <div class="section" id="sec-seguranca">
+    <div class="section-title">Segurança e Estabilidade</div>
+    <div class="section-sub">Melhorias técnicas para proteger os dados dos usuários e garantir que o app funcione quando mais precisa.</div>
+
+    <div class="status-bar">
+      <div class="label"><strong>Uptime atual estimado:</strong> com falhas frequentes</div>
+      <div class="progress-wrap">
+        <div class="progress-bar"><div class="progress-fill" style="width:72%; background: linear-gradient(90deg,#ef4444,#f97316)"></div></div>
+      </div>
+      <div class="pct" style="color:#ef4444">~72%</div>
+    </div>
+
+    <div class="status-bar">
+      <div class="label"><strong>Meta pós-melhorias:</strong> alta disponibilidade</div>
+      <div class="progress-wrap">
+        <div class="progress-bar"><div class="progress-fill" style="width:99.5%"></div></div>
+      </div>
+      <div class="pct">99.5%</div>
+    </div>
+
+    <div class="security-grid">
+      <div class="sec-card">
+        <div class="ico">🔐</div>
+        <h5>Autenticação em 2 Fatores</h5>
+        <p>Além da senha, o usuário confirma o acesso via SMS ou biometria, evitando invasões mesmo com senha vazada.</p>
+      </div>
+      <div class="sec-card">
+        <div class="ico">🛡️</div>
+        <h5>Proteção Anti-Hacker</h5>
+        <p>Firewall de aplicação web (WAF) e detecção de comportamento suspeito em tempo real para bloquear ataques.</p>
+      </div>
+      <div class="sec-card">
+        <div class="ico">🔔</div>
+        <h5>Alertas em Tempo Real</h5>
+        <p>Notificação imediata ao usuário em caso de acesso incomum na conta, com opção de bloquear com um toque.</p>
+      </div>
+      <div class="sec-card">
+        <div class="ico">☁️</div>
+        <h5>Infraestrutura Redundante</h5>
+        <p>Servidores em múltiplas regiões garantem que o app continue funcionando mesmo em caso de falha localizada.</p>
+      </div>
+    </div>
+
+    <div class="feature-row" style="margin-top:20px">
+      <div class="feature-visual">📡</div>
+      <div>
+        <div class="tag azul">ESTABILIDADE</div>
+        <h4>Modo Offline Parcial</h4>
+        <p>Funcionalidades básicas como consulta de saldo e extrato funcionam mesmo sem internet, sincronizando quando a conexão retornar — essencial para regiões com cobertura instável no Nordeste.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── COMPARATIVO ── -->
+  <div class="section" id="sec-comparativo">
+    <div class="section-title">Antes × Depois</div>
+    <div class="section-sub">Visão consolidada do impacto esperado com a implementação das melhorias propostas.</div>
+
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>Aspecto</th>
+          <th class="col-antes">❌ Situação Atual</th>
+          <th class="col-depois">✅ Com as Melhorias</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Suporte ao usuário</td>
+          <td class="col-antes">Nenhum canal integrado ao app; usuário precisa ligar ou ir à agência</td>
+          <td class="col-depois">Chat 24h com bot + escalonamento humano diretamente no app</td>
+        </tr>
+        <tr>
+          <td>Onboarding</td>
+          <td class="col-antes">Nenhum guia inicial; usuário descobre as funções por tentativa e erro</td>
+          <td class="col-depois">Tour interativo + tutoriais em vídeo + linguagem acessível</td>
+        </tr>
+        <tr>
+          <td>Acessibilidade</td>
+          <td class="col-antes">Fonte fixa, sem opções de contraste ou ajuste de tamanho</td>
+          <td class="col-depois">Fonte ajustável, alto contraste e modo para baixa visão</td>
+        </tr>
+        <tr>
+          <td>Disponibilidade</td>
+          <td class="col-antes">Quedas frequentes, especialmente em horários de pico</td>
+          <td class="col-depois">Infraestrutura redundante com meta de 99,5% de uptime</td>
+        </tr>
+        <tr>
+          <td>Segurança</td>
+          <td class="col-antes">Histórico de ataques e exposição de dados de usuários</td>
+          <td class="col-depois">2FA + WAF + alertas em tempo real + criptografia reforçada</td>
+        </tr>
+        <tr>
+          <td>Uso sem internet</td>
+          <td class="col-antes">App inutilizável sem conexão; sem feedback ao usuário</td>
+          <td class="col-depois">Modo offline para funções básicas com sincronização automática</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div style="margin-top:32px">
+      <div class="cta-box">
+        <h3>Impacto esperado</h3>
+        <p>Com essas melhorias, o CrediAmigo se tornará um app mais confiável, inclusivo e seguro — atendendo melhor os microempreendedores do Nordeste que dependem do crédito para crescer.</p>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="showTab('problemas')">← Ver Diagnóstico</button>
+          <button class="btn btn-outline" onclick="showTab('suporte')">Ver Suporte</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function showTab(name) {
+    document.querySelectorAll('.tab').forEach((t, i) => {
+      const names = ['problemas','suporte','tutoriais','seguranca','comparativo'];
+      t.classList.toggle('active', names[i] === name);
+    });
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    const sec = document.getElementById('sec-' + name);
+    if (sec) { sec.classList.add('active'); window.scrollTo({top: 80, behavior:'smooth'}); }
+  }
+</script>
+</body>
+</html>
